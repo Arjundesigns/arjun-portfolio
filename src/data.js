@@ -10,7 +10,7 @@ export const profile = {
   bio: 'Obsessed with the frame that makes you stay.',
   email: 'connectwithk2d@gmail.com',
   whatsapp: 'https://wa.me/919656965572',
-  cv: `${import.meta.env.BASE_URL}ARJUN-K-CV-2026.pdf`,
+  cv: `${import.meta.env.BASE_URL}ARJUN-K-CV-2027.pdf`,
   reviewsUrl: 'https://share.google/eNM0LbtLqxDT6Omkc',
   socials: [
     { label: 'Instagram', handle: '@ktwo.dzins', url: 'https://instagram.com/ktwo.dzins' },

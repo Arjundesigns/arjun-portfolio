@@ -27,22 +27,26 @@ function Split({ text, as: Tag = 'span', className = '' }) {
   )
 }
 
+// The real number is in the page from the start, so anything that reads the page
+// (search engines, link scrapers, screen readers) gets it. The count-up from 0
+// only plays when the number scrolls into view.
 function Count({ to, suffix = '' }) {
   const ref = useRef(null)
   useEffect(() => {
     const el = ref.current
-    if (reduced) { el.textContent = to + suffix; return }
+    if (reduced) return
     const o = { v: 0 }
     const st = ScrollTrigger.create({
       trigger: el, start: 'top 90%', once: true,
       onEnter: () => gsap.to(o, {
         v: to, duration: 2, ease: 'power3.out',
+        onStart: () => { el.textContent = 0 + suffix },
         onUpdate: () => { el.textContent = Math.round(o.v) + suffix },
       }),
     })
     return () => st.kill()
   }, [to, suffix])
-  return <span ref={ref}>0{suffix}</span>
+  return <span ref={ref}>{to}{suffix}</span>
 }
 
 /* Circular text that is stretched to exactly fill the ring, so it never overlaps */
@@ -296,7 +300,7 @@ function SectionHead({ n, label, title, aside }) {
 
 function About() {
   const kpis = [
-    { to: 3, suffix: '+', label: 'Years of experience', hl: true },
+    { to: 4, suffix: '+', label: 'Years of experience', hl: true },
     { to: 500, suffix: '+', label: 'Projects delivered' },
     { to: 50, suffix: '+', label: 'Workshops taught' },
     { to: 27, suffix: 'K+', label: 'Instagram community' },
